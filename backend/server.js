@@ -10,6 +10,7 @@ import appointmentRouter from "./routes/appointment.routes.js";
 import contactRouter from "./routes/contact.routes.js";
 
 const app = express();
+app.set("trust proxy", 1);
 const origins = ["http://localhost:5173", "http://localhost:5174", process.env.USER_FRONTEND_URL, process.env.ADMIN_FRONTEND_URL].filter(Boolean);
 app.use(cors({ origin: origins, credentials: true }));
 app.use(express.json(), cookieParser());

@@ -4,7 +4,12 @@ import * as auth from "../controllers/auth.controller.js";
 import { authMiddleware } from "../middleware/authMiddleware.js";
 
 const router = express.Router();
-const limit = rateLimit({ windowMs: 15 * 60 * 1000, limit: 20 });
+
+const limit = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 20,
+  validate: { forwardedHeader: false },
+});
 
 router.post("/verify-email", limit, auth.verifyEmail);
 router.patch("/profile", authMiddleware("user"), auth.updateProfile);
