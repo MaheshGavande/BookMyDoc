@@ -20,6 +20,8 @@ app.use("/api/doctor", doctorRouter);
 app.use("/api/appointment", appointmentRouter);
 app.use("/api/contact", contactRouter);
 
+app.get("/", (req, res) => res.json({ success: true, message: "Welcome to the Clinic API" }));
+
 app.use((error, req, res, next) => {
   const bad = ["ValidationError", "CastError", "MulterError"].includes(error.name);
   const status = error.code === 11000 ? 409 : bad ? 400 : 500;
