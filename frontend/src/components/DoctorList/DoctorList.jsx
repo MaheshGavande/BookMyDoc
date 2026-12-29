@@ -94,7 +94,7 @@ export default function DoctorList({ onRequireAuth }) {
         <p className="border-y border-[#D6E4F0] py-8 text-slate-600">No doctors match that search. Try a different name or specialty.</p>
       )}
       {data?.items.length > 0 && (
-        <div className="grid gap-4 lg:grid-cols-2">
+        <div className="grid items-start gap-4 lg:grid-cols-2">
           {data.items.map((doctor) => (
             <DoctorCard key={doctor._id} doctor={doctor} onRequireAuth={onRequireAuth} />
           ))}
