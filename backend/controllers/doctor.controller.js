@@ -1,5 +1,6 @@
 import Doctor from "../models/doctor.model.js";
 import DoctorSchedule from "../models/doctorSchedule.model.js";
+import Appointment from "../models/appointment.model.js";
 import Slot from "../models/slot.model.js";
 
 export const getDoctors = async (req, res) => {
@@ -10,12 +11,18 @@ export const getDoctors = async (req, res) => {
     Doctor.find(filter).sort("name").skip((page - 1) * 6).limit(6), Doctor.countDocuments(filter)]);
   res.json({ items, pages: Math.max(1, Math.ceil(total / 6)) });
 };
-export const getSlots = async (req, res) =>
+export const getSlots = async (req, res) => {
+  const bookedSlotIds = await Appointment.distinct("slot", {
+    status: { $in: ["pending", "accepted"] },
+  });
   res.json(await Slot.find({
     doctor: req.params.id,
+    isBooked: { $ne: true },
+    _id: { $nin: bookedSlotIds },
     startsAt: { $gt: new Date() },
     isUnavailable: { $ne: true },
   }).sort("startsAt"));
+};
 
 export const addDoctor = async (req, res) => {
   const doctor = new Doctor(req.body);
