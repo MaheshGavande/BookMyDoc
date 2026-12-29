@@ -59,7 +59,7 @@ export default function Dashboard({ user, stats, statsLoading, statsError, sessi
   }
 
   return (
-    <div className="space-y-8 bg-[#EEF4FA]">
+    <div className="space-y-8">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="font-semibold uppercase tracking-wider text-[#1565C0]">Clinic administration</p>

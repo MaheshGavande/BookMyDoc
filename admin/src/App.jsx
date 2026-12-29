@@ -78,32 +78,34 @@ export default function App() {
     .then(() => { loginCompleted.current = true; setUser(null); setStats(null); setAuthRestored(true); navigate("/"); })
     .catch((e) => alert(e.message));
   return (
-    <>
+    <div className="flex min-h-screen flex-col">
       <Navbar user={user} onLogout={logout} links={[
         ["/", "Dashboard"],
         ...(user ? [["/appointments", "Appointments"], ["/doctors", "Doctors"]] : []),
       ]} />
-      <main className="mx-auto max-w-6xl p-4">
-        <Routes>
-          <Route path="/" element={<Dashboard
-            user={user}
-            stats={stats}
-            statsLoading={statsLoading}
-            statsError={statsError}
-            sessionError={sessionError}
-            onLogin={completeLogin}
-            onStatsRefresh={() => setStatsVersion((version) => version + 1)}
-          />} />
-          <Route path="/appointments" element={guard(<Appointments />)} />
-          <Route path="/doctors" element={guard(<Doctors />)} />
-          <Route path="/doctors/:doctorId/schedules" element={guard(<DoctorSchedule />)} />
-          <Route path="/profile" element={guard(<Profile user={user} />)} />
-          {authPages.map(([path, mode]) => <Route key={path} path={path} element={user
-            ? <Navigate to="/" replace />
-            : <Login mode={mode} role={role} onLogin={completeLogin} />} />)}
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
-      </main>
-    </>
+      <div className={`flex-1 ${location.pathname === "/" ? "bg-[#EEF4FA]" : ""}`}>
+        <main className="mx-auto max-w-6xl p-4">
+          <Routes>
+            <Route path="/" element={<Dashboard
+              user={user}
+              stats={stats}
+              statsLoading={statsLoading}
+              statsError={statsError}
+              sessionError={sessionError}
+              onLogin={completeLogin}
+              onStatsRefresh={() => setStatsVersion((version) => version + 1)}
+            />} />
+            <Route path="/appointments" element={guard(<Appointments />)} />
+            <Route path="/doctors" element={guard(<Doctors />)} />
+            <Route path="/doctors/:doctorId/schedules" element={guard(<DoctorSchedule />)} />
+            <Route path="/profile" element={guard(<Profile user={user} />)} />
+            {authPages.map(([path, mode]) => <Route key={path} path={path} element={user
+              ? <Navigate to="/" replace />
+              : <Login mode={mode} role={role} onLogin={completeLogin} />} />)}
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </main>
+      </div>
+    </div>
   );
 }
