@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { api } from "../../config/api";
-import { input, btn, ghost } from "../ui";
+import { input, btn, ghost, neutralGhost } from "../ui";
 
 const days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const localDateKey = (date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
@@ -107,11 +107,11 @@ export default function RecurringSlots({ doctor, onClose, onSaved }) {
       >
         <div className="mb-5 flex items-start justify-between gap-4">
           <div>
-            <p className="font-semibold uppercase tracking-wider text-emerald-800">Doctor availability</p>
+            <p className="font-semibold uppercase tracking-wider text-[#1565C0]">Doctor availability</p>
             <h2 id="schedule-title" className="mt-1 text-2xl font-bold">Add appointment times</h2>
-            <p className="mt-1 text-slate-600">{doctor.name} · {doctor.specialty}</p>
+            <p className="mt-1 text-slate-600">{doctor.name} · <span className="text-[#1565C0]">{doctor.specialty}</span></p>
           </div>
-          <button type="button" className={ghost} onClick={onClose} disabled={busy} aria-label="Close schedule form">Close</button>
+          <button type="button" className={neutralGhost} onClick={onClose} disabled={busy} aria-label="Close schedule form">Close</button>
         </div>
 
         <form onSubmit={submit} className="space-y-5">

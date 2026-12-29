@@ -36,7 +36,7 @@ export default function SlotDayList({ slots, onSelect, disabled = false, emptyMe
   if (days.length === 0) return <p className="text-sm text-slate-500">{emptyMessage}</p>;
 
   return (
-    <div className="grid gap-3 sm:grid-cols-2">
+    <div className="grid items-start gap-3 sm:grid-cols-2">
       {days.map(([date, daySlots]) => {
         const availableSlots = daySlots.filter((slot) => !slot.isBooked && !slot.isUnavailable);
         const expanded = expandedDate === date;
@@ -52,7 +52,7 @@ export default function SlotDayList({ slots, onSelect, disabled = false, emptyMe
               </button>
             </div>
             {expanded && (
-              <div className="flex flex-wrap gap-2 border-t border-slate-200 pt-3">
+              <div className="flex flex-wrap gap-2 border-t border-[#D6E4F0] pt-3">
                 {availableSlots.length === 0
                   ? <p className="text-sm text-slate-500">No free times on this date.</p>
                   : availableSlots.map((slot) => (

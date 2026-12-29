@@ -37,12 +37,12 @@ export default function AuthPage({ mode, role, onLogin }) {
     setBusy(false);
   }
   const field = (name, placeholder, type = "text", extra) => <input className={input} name={name} placeholder={placeholder} type={type} required {...extra} />;
-  const link = "block text-sm text-emerald-800 underline";
+  const link = "block text-sm text-[#1565C0] underline";
 
   return (
     <form key={mode} onSubmit={submit} className={`${card} mx-auto mt-10 max-w-sm space-y-3`}>
       <h1 className="text-2xl font-bold">{titles[mode]}</h1>
-      {mode === "login" && state?.message && <p className="text-sm text-emerald-900">{state.message}</p>}
+      {mode === "login" && state?.message && <p className="text-sm text-[#1E293B]">{state.message}</p>}
       {mode === "register" && field("name", "Name")}
       {field("email", "Email", "email", { defaultValue: state?.email })}
       {(mode === "verify" || mode === "reset") && field("otp", "6-digit code from your email", "text", { inputMode: "numeric", maxLength: 6 })}

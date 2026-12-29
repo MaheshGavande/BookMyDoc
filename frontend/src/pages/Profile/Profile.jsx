@@ -1,7 +1,7 @@
 import { useState } from "react";
 import MyAppointment from "../../components/MyAppointment/MyAppointment";
 import { api } from "../../config/api";
-import { btn, card, ghost, input } from "../../components/ui";
+import { btn, card, dangerBtn, ghost, input, tealGhost } from "../../components/ui";
 
 export default function Profile({ user, onUpdate, onAccountDeleted }) {
   const [editing, setEditing] = useState(false);
@@ -49,10 +49,10 @@ export default function Profile({ user, onUpdate, onAccountDeleted }) {
       <section className={`${card} space-y-4`}>
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="font-semibold uppercase tracking-wider text-emerald-800">Account</p>
+            <p className="font-semibold uppercase tracking-wider text-[#1565C0]">Account</p>
             <h1 className="mt-1 text-3xl font-bold">Your profile</h1>
           </div>
-          {!editing && <button className={ghost} onClick={() => { setMessage(""); setEditing(true); }}>Edit profile</button>}
+          {!editing && <button className={tealGhost} onClick={() => { setMessage(""); setEditing(true); }}>Edit profile</button>}
         </div>
         {editing ? (
           <form onSubmit={saveProfile} className="grid gap-4 sm:grid-cols-2">
@@ -110,16 +110,16 @@ export default function Profile({ user, onUpdate, onAccountDeleted }) {
             </div>
           </dl>
         )}
-        {message && <p role={message === "Profile updated." ? "status" : "alert"} className={message === "Profile updated." ? "text-sm text-emerald-700" : "text-sm text-rose-700"}>{message}</p>}
+        {message && <p role={message === "Profile updated." ? "status" : "alert"} className={message === "Profile updated." ? "text-sm text-[#2E7D32]" : "text-sm text-rose-700"}>{message}</p>}
       </section>
-      <section className={`${card} flex flex-wrap items-center justify-between gap-4 border-rose-200`}>
+      <section className={`${card} flex flex-wrap items-center justify-between gap-4`}>
         <div>
           <h2 className="font-bold text-slate-900">Delete account</h2>
           <p className="mt-1 text-sm text-slate-600">Your appointment records will be deleted and any active booking times released.</p>
         </div>
         <button
           type="button"
-          className="rounded-lg border border-rose-700 px-4 py-2 font-semibold text-rose-700 disabled:opacity-40"
+          className={dangerBtn}
           onClick={deleteAccount}
           disabled={deleting || saving}
         >

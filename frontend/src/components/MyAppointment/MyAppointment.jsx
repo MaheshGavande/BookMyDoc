@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { api, when } from "../../config/api";
-import { btn, card, ghost, statusStyles } from "../ui";
+import { btn, card, dangerGhost, ghost, statusStyles } from "../ui";
 import SlotDayList, { indiaDateKey } from "../SlotDayList/SlotDayList";
 
 function AppointmentCard({ appointment, onReload }) {
@@ -57,14 +57,14 @@ function AppointmentCard({ appointment, onReload }) {
           <p className="text-sm text-slate-500">{appointment.slot.doctor.specialty}, {when(appointment.slot.startsAt)}</p>
         </div>
         <span className={`rounded-full border px-3 py-1 text-sm font-semibold capitalize ${statusStyles[appointment.status]}`}>{appointment.status}</span>
-        {appointment.status === "pending" && <button className={ghost} onClick={cancel}>Cancel request</button>}
+        {appointment.status === "pending" && <button className={dangerGhost} onClick={cancel}>Cancel request</button>}
         {canReschedule && <button className={ghost} disabled={loadingSlots || saving} onClick={toggleReschedule}>
           {loadingSlots ? "Loading times…" : slots ? "Close times" : "Reschedule"}
         </button>}
       </div>
       {appointment.status === "accepted" && <p className="text-sm text-slate-600">Accepted bookings cannot be cancelled. Rescheduling sends the new time for approval.</p>}
       {slots && (
-        <div className="space-y-2 border-t border-slate-200 pt-3">
+        <div className="space-y-2 border-t border-[#D6E4F0] pt-3">
           <p className="text-sm font-semibold">Choose an available time on another day:</p>
           <SlotDayList
             slots={slots}

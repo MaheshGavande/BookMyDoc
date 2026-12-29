@@ -29,7 +29,7 @@ export default function Contact() {
   return (
     <section className="mx-auto grid max-w-4xl gap-8 md:grid-cols-2">
       <div className="space-y-4">
-        <p className="font-semibold uppercase tracking-wider text-emerald-800">Get in touch</p>
+        <p className="font-semibold uppercase tracking-wider text-[#1565C0]">Get in touch</p>
         <h1 className="text-3xl font-bold">Contact the clinic</h1>
         <p className="text-slate-600">Questions about the clinic or need help finding the right care? Send our team a message.</p>
         <div className={`${card} space-y-2`}>
@@ -55,7 +55,7 @@ export default function Contact() {
           <span className="text-sm font-semibold">Message</span>
           <textarea className={`${input} min-h-32`} name="message" rows="5" required />
         </label>
-        {message && <p role={sent ? "status" : "alert"} className={sent ? "text-sm text-emerald-700" : "text-sm text-rose-700"}>{message}</p>}
+        {message && <p role={sent ? "status" : "alert"} className={sent ? "text-sm text-[#2E7D32]" : "text-sm text-rose-700"}>{message}</p>}
         <button className={btn} disabled={busy}>{busy ? "Sending…" : "Send message"}</button>
       </form>
     </section>

@@ -28,7 +28,7 @@ export default function DoctorManager() {
   return (
     <section className="mx-auto max-w-3xl space-y-4">
       <header>
-        <p className="font-semibold uppercase tracking-wider text-emerald-800">Clinic team</p>
+        <p className="font-semibold uppercase tracking-wider text-[#1565C0]">Clinic team</p>
         <h1 className="mt-1 text-3xl font-bold">Add a doctor</h1>
         <p className="mt-2 text-slate-600">Enter the doctor's profile details. You can set availability from their card on the dashboard.</p>
       </header>

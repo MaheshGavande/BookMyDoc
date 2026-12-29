@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { api } from "../../config/api";
-import { btn, card, ghost } from "../../components/ui";
+import { btn, card, dangerGhost, neutralGhost, successBtn, tealBtn } from "../../components/ui";
 
 const weekdays = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 const dateFormat = new Intl.DateTimeFormat("en-IN", { dateStyle: "medium", timeZone: "Asia/Kolkata" });
@@ -98,7 +98,7 @@ export default function DoctorSchedule() {
     return (
       <section className={`${card} space-y-4`}>
         <p role="alert" className="text-rose-700">{error}</p>
-        <button className={btn} onClick={close}>Close and return to dashboard</button>
+        <button className={neutralGhost} onClick={close}>Close and return to dashboard</button>
       </section>
     );
   }
@@ -117,10 +117,10 @@ export default function DoctorSchedule() {
     <div className="space-y-6">
       <header className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p className="font-semibold uppercase tracking-wider text-emerald-800">Doctor information</p>
+          <p className="font-semibold uppercase tracking-wider text-[#1565C0]">Doctor information</p>
           <h1 className="mt-1 text-3xl font-bold">{doctor.name}</h1>
         </div>
-        <button className={btn} onClick={close}>Close and return to dashboard</button>
+        <button className={neutralGhost} onClick={close}>Close and return to dashboard</button>
       </header>
 
       <section className={`${card} space-y-4`}>
@@ -128,14 +128,14 @@ export default function DoctorSchedule() {
           <h2 className="text-xl font-bold">Profile</h2>
           <button
             type="button"
-            className={btn}
+            className={tealBtn}
             onClick={() => { setDoctorEditError(""); setEditingDoctor(true); }}
           >
             Edit doctor
           </button>
         </div>
         <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <div><dt className="text-sm text-slate-500">Specialty</dt><dd className="font-semibold">{doctor.specialty}</dd></div>
+          <div><dt className="text-sm text-slate-500">Specialty</dt><dd className="font-semibold text-[#1565C0]">{doctor.specialty}</dd></div>
           <div><dt className="text-sm text-slate-500">Education</dt><dd className="font-semibold">{doctor.education}</dd></div>
           <div><dt className="text-sm text-slate-500">Age</dt><dd className="font-semibold">{doctor.age}</dd></div>
           <div><dt className="text-sm text-slate-500">Email</dt><dd className="break-all font-semibold">{doctor.email}</dd></div>
@@ -143,7 +143,7 @@ export default function DoctorSchedule() {
         </dl>
       </section>
 
-      {actionMessage && <p role="status" className="text-sm text-emerald-700">{actionMessage}</p>}
+      {actionMessage && <p role="status" className="text-sm text-[#2E7D32]">{actionMessage}</p>}
       {actionError && <p role="alert" className="text-sm text-rose-700">{actionError}</p>}
 
       <section className="space-y-4">
@@ -194,7 +194,7 @@ export default function DoctorSchedule() {
         </div>
         {dayGroups.length === 0
           ? <p className={`${card} text-slate-600`}>No future slots are currently scheduled.</p>
-          : <div className="grid gap-3 sm:grid-cols-2">
+          : <div className="grid items-start gap-3 sm:grid-cols-2">
             {dayGroups.map(([date, daySlots]) => {
               const isUnavailable = unavailableDates.has(date) || daySlots.some((slot) => slot.isUnavailable);
               const availableCount = daySlots.filter((slot) => !slot.isBooked && !slot.isUnavailable).length;
@@ -218,7 +218,7 @@ export default function DoctorSchedule() {
                     </button>
                     <button
                       type="button"
-                      className={isUnavailable ? btn : ghost}
+                      className={isUnavailable ? successBtn : dangerGhost}
                       disabled={savingUnavailableDate !== null}
                       onClick={() => toggleDateAvailability(date, isUnavailable)}
                     >
@@ -232,7 +232,7 @@ export default function DoctorSchedule() {
                       {daySlots.map((slot) => (
                         <div key={slot._id} className="flex items-center justify-between gap-3 rounded-lg bg-slate-50 px-3 py-2">
                           <time className="font-medium">{timeFormat.format(new Date(slot.startsAt))}</time>
-                          <span className={`rounded-full px-2 py-1 text-xs font-semibold ${slot.isUnavailable ? "bg-rose-100 text-rose-800" : slot.isBooked ? "bg-amber-100 text-amber-800" : "bg-emerald-100 text-emerald-800"}`}>
+                          <span className={`rounded-full px-2 py-1 text-xs font-semibold ${slot.isUnavailable ? "bg-rose-100 text-rose-800" : slot.isBooked ? "bg-amber-100 text-amber-800" : "bg-[#E8F5E9] text-[#2E7D32]"}`}>
                             {slot.isUnavailable ? "Unavailable" : slot.isBooked ? "Booked" : "Available"}
                           </span>
                         </div>
@@ -256,17 +256,17 @@ export default function DoctorSchedule() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="edit-doctor-title"
-            className="my-auto w-full max-w-2xl rounded-2xl border border-stone-200 bg-[#fffefa] p-6 shadow-2xl"
+            className="my-auto w-full max-w-2xl rounded-2xl border border-[#D6E4F0] bg-white p-6 shadow-2xl"
           >
             <div className="mb-5 flex items-start justify-between gap-4">
               <div>
-                <p className="font-semibold uppercase tracking-wider text-emerald-800">Clinic team</p>
+                <p className="font-semibold uppercase tracking-wider text-[#1565C0]">Clinic team</p>
                 <h2 id="edit-doctor-title" className="mt-1 text-2xl font-bold">Edit doctor profile</h2>
                 <p className="mt-1 text-slate-600">{doctor.name}</p>
               </div>
               <button
                 type="button"
-                className={ghost}
+                className={neutralGhost}
                 onClick={() => setEditingDoctor(false)}
                 disabled={savingDoctor}
                 aria-label="Close edit doctor form"
@@ -286,7 +286,7 @@ export default function DoctorSchedule() {
                 <label key={name} className="space-y-1 text-sm font-semibold">
                   <span>{label}</span>
                   <input
-                    className="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 focus:border-emerald-800 focus:outline-none focus:ring-2 focus:ring-emerald-800/20"
+                    className="w-full rounded-lg border border-[#D6E4F0] bg-white px-3 py-2 focus:border-[#1565C0] focus:outline-none focus:ring-2 focus:ring-[#1565C0]"
                     name={name}
                     type={type}
                     defaultValue={doctor[name]}
@@ -298,7 +298,7 @@ export default function DoctorSchedule() {
               ))}
               {doctorEditError && <p role="alert" className="text-sm text-rose-700 sm:col-span-2">{doctorEditError}</p>}
               <div className="flex justify-end gap-2 sm:col-span-2">
-                <button type="button" className={ghost} onClick={() => setEditingDoctor(false)} disabled={savingDoctor}>Cancel</button>
+                <button type="button" className={neutralGhost} onClick={() => setEditingDoctor(false)} disabled={savingDoctor}>Cancel</button>
                 <button className={btn} disabled={savingDoctor}>{savingDoctor ? "Saving…" : "Save changes"}</button>
               </div>
             </form>
@@ -306,7 +306,7 @@ export default function DoctorSchedule() {
         </div>
       )}
 
-      <button className={ghost} onClick={close}>Close and return to dashboard</button>
+      <button className={neutralGhost} onClick={close}>Close and return to dashboard</button>
     </div>
   );
 }

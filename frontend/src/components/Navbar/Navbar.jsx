@@ -5,7 +5,7 @@ export default function Navbar({ links, user, onLogout }) {
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
   const profileMenu = useRef(null);
   const location = useLocation();
-  const style = ({ isActive }) => `rounded-lg px-3 py-2 font-semibold transition ${isActive ? "bg-emerald-900 text-white" : "text-emerald-950 hover:bg-emerald-50"}`;
+  const style = ({ isActive }) => `rounded-lg px-3 py-2 font-semibold transition ${isActive ? "bg-[#1565C0] text-white" : "text-[#1565C0] hover:bg-[#E3F2FD]"}`;
   useEffect(() => { setProfileMenuOpen(false); }, [location.pathname]);
   useEffect(() => {
     if (!profileMenuOpen) return undefined;
@@ -17,9 +17,9 @@ export default function Navbar({ links, user, onLogout }) {
   }, [profileMenuOpen]);
 
   return (
-    <header className="border-b border-stone-200 bg-[#fffefa]">
+    <header className="border-b border-[#D6E4F0] bg-white">
       <nav className="mx-auto flex max-w-6xl flex-wrap items-center gap-2 px-4 py-3">
-        <NavLink to="/" end className="mr-auto px-2 py-2 text-lg font-bold text-emerald-950">CarePoint</NavLink>
+        <NavLink to="/" end className="mr-auto px-2 py-2 text-lg font-bold text-[#0F3D6E]">CarePoint</NavLink>
         {links.map(([to, label]) => <NavLink key={to} to={to} end className={style}>{label}</NavLink>)}
         {user && (
           <div className="relative" ref={profileMenu}>
@@ -29,7 +29,7 @@ export default function Navbar({ links, user, onLogout }) {
               aria-haspopup="menu"
               aria-expanded={profileMenuOpen}
               onClick={() => setProfileMenuOpen((open) => !open)}
-              className="flex items-center gap-2 rounded-full border border-stone-300 px-3 py-2 font-semibold text-emerald-950 hover:bg-stone-50"
+              className="flex items-center gap-2 rounded-full border border-[#D6E4F0] px-3 py-2 font-semibold text-[#0F3D6E] hover:bg-[#E3F2FD]"
             >
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="size-5">
                 <circle cx="12" cy="8" r="3.5" />
